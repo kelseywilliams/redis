@@ -1,12 +1,11 @@
-version: "3.8"
-
 services:
     redis:
+        container_name: redis
         image: redis
         networks:
             - site
         ports:
-            - "2999:6379"
+            - "2926:6379"
         volumes:
             - ./redis:/etc/redis
             - ./data:/data
