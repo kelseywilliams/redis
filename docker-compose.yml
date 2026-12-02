@@ -4,8 +4,6 @@ services:
         image: redis
         networks:
             - site
-        ports:
-            - "2926:6379"
         volumes:
             - ./redis:/etc/redis
             - ./data:/data
@@ -14,6 +12,13 @@ services:
             # - /etc/letsencrypt/live/kelseywilliams.co/fullchain.pem:/etc/certs/fullchain.pem
             # - /etc/letsencrypt/live/kelseywilliams.co/isrgrootx1.pem:/etc/certs/ca.pem
         entrypoint: ["redis-server", "/etc/redis/redis.conf"]
+        # Logs go to stdout (redis.conf: logfile ""), so `docker logs redis` has them. No
+        # logging.service label: its output is text, not records, so the logging service ignores it.
+        logging:
+            driver: json-file
+            options:
+                max-size: "10m"
+                max-file: "3"
         healthcheck:
             test: ["CMD", "redis-cli", "ping"]
             interval: 10s
